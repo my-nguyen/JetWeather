@@ -1,5 +1,6 @@
 package com.nguyen.jetweather.repository
 
+import android.util.Log
 import com.nguyen.jetweather.data.DataOrException
 import com.nguyen.jetweather.model.Weather
 import com.nguyen.jetweather.network.WeatherService
@@ -10,8 +11,10 @@ class Repository @Inject constructor(private val service: WeatherService) {
         val response = try {
             service.getWeather(query)
         } catch (e: Exception) {
+            Log.d("TAGG", "exception: $e")
             return DataOrException(exception = e)
         }
+        Log.d("TAGG", "returning $response")
         return DataOrException(data = response)
     }
 }
