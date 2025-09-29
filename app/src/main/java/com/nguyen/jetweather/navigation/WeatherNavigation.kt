@@ -5,8 +5,8 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.nguyen.jetweather.screens.MainScreen
-import com.nguyen.jetweather.screens.WeatherSplashScreen
+import com.nguyen.jetweather.screens.main.MainScreen
+import com.nguyen.jetweather.screens.splash.WeatherSplashScreen
 
 @Composable
 fun WeatherNavigation() {

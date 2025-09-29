@@ -1,4 +1,4 @@
-package com.nguyen.jetweather.screens
+package com.nguyen.jetweather.screens.main
 
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
