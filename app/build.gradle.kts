@@ -65,4 +65,5 @@ dependencies {
     kapt(libs.hilt.compiler)
     implementation(libs.navigation.compose)
     implementation(libs.hilt.navigation.compose)
+    implementation(libs.coil.compose)
 }
