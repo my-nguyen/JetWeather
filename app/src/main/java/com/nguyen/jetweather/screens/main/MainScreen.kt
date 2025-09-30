@@ -3,11 +3,14 @@ package com.nguyen.jetweather.screens.main
 import android.util.Log
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Divider
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
@@ -17,6 +20,7 @@ import androidx.compose.runtime.produceState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -24,6 +28,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import androidx.navigation.NavHostController
 import coil.compose.AsyncImage
+import com.nguyen.jetweather.R
 import com.nguyen.jetweather.data.DataOrException
 import com.nguyen.jetweather.model.Weather
 import com.nguyen.jetweather.utils.formatDate
@@ -95,10 +100,48 @@ fun MainContent(modifier: Modifier, weather: Weather) {
                 Text(weather.list[0].weather[0].main, fontStyle = FontStyle.Italic)
             }
         }
+        HumidityWindPressureRow(weather)
+        Divider()
     }
 }
 
 @Composable
 fun WeatherStateImage(imageUrl: String) {
     AsyncImage(model = imageUrl, contentDescription = "icon image", modifier = Modifier.size(80.dp))
+}
+
+@Composable
+fun HumidityWindPressureRow(weather: Weather) {
+    Row(
+        modifier = Modifier
+            .padding(12.dp)
+            .fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween
+    ) {
+        Row(modifier = Modifier.padding(4.dp)) {
+            Icon(
+                painter = painterResource(id = R.drawable.humidity),
+                contentDescription = "humidity icon",
+                modifier = Modifier.size(20.dp)
+            )
+            Text(text = "${weather.list[0].humidity}%", style = MaterialTheme.typography.labelMedium)
+        }
+        Row {
+            Icon(
+                painter = painterResource(id = R.drawable.pressure),
+                contentDescription = "pressure icon",
+                modifier = Modifier.size(20.dp)
+            )
+            Text(text = "${weather.list[0].pressure} psi", style = MaterialTheme.typography.labelMedium)
+        }
+        Row {
+            Icon(
+                painter = painterResource(id = R.drawable.wind),
+                contentDescription = "wind icon",
+                modifier = Modifier.size(20.dp)
+            )
+            Text(text = "${weather.list[0].speed} mph", style = MaterialTheme.typography.labelMedium)
+        }
+    }
 }
