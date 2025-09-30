@@ -1,20 +1,22 @@
 package com.nguyen.jetweather.screens.main
 
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.produceState
+import androidx.compose.ui.Modifier
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.navigation.NavController
 import androidx.navigation.NavHostController
 import com.nguyen.jetweather.data.DataOrException
+import com.nguyen.jetweather.model.Weather
+import com.nguyen.jetweather.widgets.WeatherAppBar
 
 @Composable
 fun MainScreen(navController: NavHostController, viewModel: MainViewModel = hiltViewModel()) {
-    ShowData(viewModel)
-}
-
-@Composable
-fun ShowData(viewModel: MainViewModel) {
     val data = produceState(initialValue = DataOrException(loading = true)) {
         value = viewModel.getWeather("Seattle")
     }.value
@@ -22,9 +24,20 @@ fun ShowData(viewModel: MainViewModel) {
     if (data.loading == true) {
         CircularProgressIndicator()
     } else if (data.data != null) {
-        Text("Main screen ${data.data!!}")
-    } else {
-        Text("Error")
+        MainScaffold(data.data!!, navController)
     }
-    Text("Main screen")
+}
+
+@Composable
+fun MainScaffold(weather: Weather, navController: NavController) {
+    Scaffold(topBar = { WeatherAppBar(title = "Helena, MT") }) { padding ->
+        MainContent(modifier = Modifier.padding(padding), weather)
+    }
+}
+
+@Composable
+fun MainContent(modifier: Modifier, weather: Weather) {
+    Surface(modifier = modifier) {
+        Text(weather.city.name)
+    }
 }
