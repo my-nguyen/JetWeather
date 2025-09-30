@@ -1,5 +1,6 @@
 package com.nguyen.jetweather.screens.main
 
+import android.util.Log
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Scaffold
@@ -8,6 +9,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import androidx.navigation.NavHostController
@@ -30,7 +32,15 @@ fun MainScreen(navController: NavHostController, viewModel: MainViewModel = hilt
 
 @Composable
 fun MainScaffold(weather: Weather, navController: NavController) {
-    Scaffold(topBar = { WeatherAppBar(title = "Helena, MT") }) { padding ->
+    Scaffold(topBar = {
+        WeatherAppBar(
+            title = "${weather.city.name}, ${weather.city.country}",
+            navController = navController,
+            elevation = 5.dp
+        ) {
+            Log.d("TAGG", "MainScaffold: button clicked")
+        }
+    }) { padding ->
         MainContent(modifier = Modifier.padding(padding), weather)
     }
 }
