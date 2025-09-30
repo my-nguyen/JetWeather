@@ -26,6 +26,8 @@ import androidx.navigation.NavHostController
 import coil.compose.AsyncImage
 import com.nguyen.jetweather.data.DataOrException
 import com.nguyen.jetweather.model.Weather
+import com.nguyen.jetweather.utils.formatDate
+import com.nguyen.jetweather.utils.formatDecimals
 import com.nguyen.jetweather.widgets.WeatherAppBar
 
 @Composable
@@ -59,6 +61,7 @@ fun MainScaffold(weather: Weather, navController: NavController) {
 @Composable
 fun MainContent(modifier: Modifier, weather: Weather) {
     val imageUrl = "https://openweathermap.org/img/wn/${weather.list[0].weather[0].icon}.png"
+    Log.d("TAGG", "date: ${weather.list[0].dt}")
 
     Column(
         modifier = modifier.fillMaxWidth(),
@@ -66,7 +69,7 @@ fun MainContent(modifier: Modifier, weather: Weather) {
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(
-            "Sep 29",
+            text = formatDate(weather.list[0].dt),
             style = MaterialTheme.typography.titleMedium,
             color = MaterialTheme.colorScheme.onSurface,
             fontWeight = FontWeight.SemiBold,
@@ -85,11 +88,11 @@ fun MainContent(modifier: Modifier, weather: Weather) {
             ) {
                 WeatherStateImage(imageUrl)
                 Text(
-                    "54",
+                    text = formatDecimals(weather.list[0].temp.day) + "°",
                     style = MaterialTheme.typography.displayMedium,
                     fontWeight = FontWeight.ExtraBold
                 )
-                Text("Sunny", fontStyle = FontStyle.Italic)
+                Text(weather.list[0].weather[0].main, fontStyle = FontStyle.Italic)
             }
         }
     }
