@@ -32,6 +32,7 @@ import androidx.navigation.NavController
 import androidx.navigation.NavHostController
 import com.nguyen.jetweather.data.DataOrException
 import com.nguyen.jetweather.model.Weather
+import com.nguyen.jetweather.navigation.WeatherScreens
 import com.nguyen.jetweather.utils.formatDate
 import com.nguyen.jetweather.utils.formatDecimals
 import com.nguyen.jetweather.widgets.HumidityWindPressureRow
@@ -59,6 +60,7 @@ fun MainScaffold(weather: Weather, navController: NavController) {
         WeatherAppBar(
             title = "${weather.city.name}, ${weather.city.country}",
             navController = navController,
+            onAddActionClicked = { navController.navigate(WeatherScreens.SearchScreen.name) },
             elevation = 5.dp
         ) {
             Log.d("TAGG", "MainScaffold: button clicked")

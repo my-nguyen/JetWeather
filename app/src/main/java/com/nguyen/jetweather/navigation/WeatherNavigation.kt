@@ -8,6 +8,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.nguyen.jetweather.screens.main.MainScreen
 import com.nguyen.jetweather.screens.main.MainViewModel
+import com.nguyen.jetweather.screens.search.SearchScreen
 import com.nguyen.jetweather.screens.splash.WeatherSplashScreen
 
 @Composable
@@ -20,6 +21,9 @@ fun WeatherNavigation() {
         composable(WeatherScreens.MainScreen.name) {
             val viewModel = hiltViewModel<MainViewModel>()
             MainScreen(navController = navController, viewModel)
+        }
+        composable(WeatherScreens.SearchScreen.name) {
+            SearchScreen(navController = navController)
         }
     }
 }
