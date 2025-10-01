@@ -66,4 +66,6 @@ dependencies {
     implementation(libs.navigation.compose)
     implementation(libs.hilt.navigation.compose)
     implementation(libs.coil.compose)
+    implementation(libs.room.runtime)
+    kapt(libs.room.compiler)
 }
