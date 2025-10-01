@@ -27,6 +27,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
+import com.nguyen.jetweather.navigation.WeatherScreens
 import com.nguyen.jetweather.widgets.WeatherAppBar
 
 @Composable
@@ -46,14 +47,21 @@ fun SearchScreen(navController: NavController) {
                 verticalArrangement = Arrangement.Center,
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-
+                SearchBar(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(16.dp)
+                        .align(Alignment.CenterHorizontally),
+                ) {
+                    navController.navigate(WeatherScreens.MainScreen.name + "/$it")
+                }
             }
         }
     }
 }
 
 @Composable
-fun SearchBar(onSearch: (String) -> Unit = {}) {
+fun SearchBar(modifier: Modifier = Modifier, onSearch: (String) -> Unit = {}) {
     val searchQueryState = rememberSaveable { mutableStateOf("") }
     val keyboardController = LocalSoftwareKeyboardController.current
     val valid = remember(searchQueryState.value) { searchQueryState.value.trim().isNotEmpty() }
@@ -63,9 +71,10 @@ fun SearchBar(onSearch: (String) -> Unit = {}) {
             valueState = searchQueryState,
             placeholder = "Seattle",
             onAction = KeyboardActions {
-                /*if (!valid) return@KeyboardActions
+                if (!valid) return@KeyboardActions
                 onSearch(searchQueryState.value.trim())
-                searchQueryState.value = ""*/
+                searchQueryState.value = ""
+                keyboardController?.hide()
             }
         )
     }

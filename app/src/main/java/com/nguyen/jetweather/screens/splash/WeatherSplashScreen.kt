@@ -31,6 +31,7 @@ import kotlinx.coroutines.delay
 @Composable
 fun WeatherSplashScreen(navController: NavHostController) {
     val scale = remember { Animatable(0f) }
+    val defaultCity = "San Jose"
 
     LaunchedEffect(key1 = true, block = {
         scale.animateTo(
@@ -40,8 +41,8 @@ fun WeatherSplashScreen(navController: NavHostController) {
                 easing = { OvershootInterpolator(8f).getInterpolation(it) }
             )
         )
-        delay(2000L)
-        navController.navigate(WeatherScreens.MainScreen.name)
+        delay(1000L)
+        navController.navigate(WeatherScreens.MainScreen.name + "/$defaultCity")
     })
 
     Surface(

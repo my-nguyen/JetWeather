@@ -42,9 +42,14 @@ import com.nguyen.jetweather.widgets.WeatherDetailRow
 import com.nguyen.jetweather.widgets.WeatherStateImage
 
 @Composable
-fun MainScreen(navController: NavHostController, viewModel: MainViewModel = hiltViewModel()) {
+fun MainScreen(
+    navController: NavHostController,
+    viewModel: MainViewModel = hiltViewModel(),
+    city: String?
+) {
+    Log.d("TAGG", "MainScreen: $city")
     val data = produceState(initialValue = DataOrException(loading = true)) {
-        value = viewModel.getWeather("Sunnyvale")
+        value = viewModel.getWeather(city = city.toString())
     }.value
 
     if (data.loading == true) {
@@ -73,7 +78,6 @@ fun MainScaffold(weather: Weather, navController: NavController) {
 @Composable
 fun MainContent(modifier: Modifier, weather: Weather) {
     val imageUrl = "https://openweathermap.org/img/wn/${weather.list[0].weather[0].icon}.png"
-    Log.d("TAGG", "date: ${weather.list[0].dt}")
 
     Column(
         modifier = modifier.fillMaxWidth(),
