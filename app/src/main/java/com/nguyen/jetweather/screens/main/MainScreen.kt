@@ -4,11 +4,17 @@ import android.util.Log
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.CornerSize
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DividerDefaults
 import androidx.compose.material3.HorizontalDivider
@@ -32,6 +38,7 @@ import androidx.navigation.NavHostController
 import coil.compose.AsyncImage
 import com.nguyen.jetweather.R
 import com.nguyen.jetweather.data.DataOrException
+import com.nguyen.jetweather.model.Data
 import com.nguyen.jetweather.model.Weather
 import com.nguyen.jetweather.utils.formatDate
 import com.nguyen.jetweather.utils.formatDateTime
@@ -107,6 +114,25 @@ fun MainContent(modifier: Modifier, weather: Weather) {
         HorizontalDivider(Modifier, DividerDefaults.Thickness, DividerDefaults.color)
         SunsetSunriseRow(weather)
         HorizontalDivider(Modifier, DividerDefaults.Thickness, DividerDefaults.color)
+        Text(
+            text = "This Week",
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.Bold
+        )
+        Surface(
+            modifier = Modifier.fillMaxSize(),
+            color = Color(0xFFEEF1EF),
+            shape = RoundedCornerShape(size = 14.dp),
+        ) {
+            LazyColumn(
+                modifier = Modifier.padding(2.dp),
+                contentPadding = PaddingValues(1.dp)
+            ) {
+                items(items = weather.list) { item ->
+                    WeatherDetailRow(item)
+                }
+            }
+        }
     }
 }
 
@@ -190,6 +216,31 @@ fun SunsetSunriseRow(weather: Weather) {
                 contentDescription = "sunset icon",
                 modifier = Modifier.size(30.dp)
             )
+        }
+    }
+}
+
+@Composable
+fun WeatherDetailRow(data: Data) {
+    val imageUrl = "https://openweathermap.org/img/wn/${data.weather[0].icon}.png"
+
+    Surface(
+        modifier = Modifier
+            .padding(3.dp)
+            .fillMaxWidth(),
+        shape = CircleShape.copy(topEnd = CornerSize(6.dp)),
+        color = Color.White
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Text(
+                text = formatDate(data.dt).split(",")[0],
+                modifier = Modifier.padding(start = 5.dp)
+            )
+            WeatherStateImage(imageUrl)
         }
     }
 }
