@@ -1,6 +1,7 @@
 package com.nguyen.jetweather.screens.main
 
 import android.util.Log
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -9,7 +10,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.Divider
+import androidx.compose.material3.DividerDefaults
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -32,6 +34,7 @@ import com.nguyen.jetweather.R
 import com.nguyen.jetweather.data.DataOrException
 import com.nguyen.jetweather.model.Weather
 import com.nguyen.jetweather.utils.formatDate
+import com.nguyen.jetweather.utils.formatDateTime
 import com.nguyen.jetweather.utils.formatDecimals
 import com.nguyen.jetweather.widgets.WeatherAppBar
 
@@ -101,7 +104,9 @@ fun MainContent(modifier: Modifier, weather: Weather) {
             }
         }
         HumidityWindPressureRow(weather)
-        Divider()
+        HorizontalDivider(Modifier, DividerDefaults.Thickness, DividerDefaults.color)
+        SunsetSunriseRow(weather)
+        HorizontalDivider(Modifier, DividerDefaults.Thickness, DividerDefaults.color)
     }
 }
 
@@ -125,7 +130,10 @@ fun HumidityWindPressureRow(weather: Weather) {
                 contentDescription = "humidity icon",
                 modifier = Modifier.size(20.dp)
             )
-            Text(text = "${weather.list[0].humidity}%", style = MaterialTheme.typography.labelMedium)
+            Text(
+                text = "${weather.list[0].humidity}%",
+                style = MaterialTheme.typography.labelMedium
+            )
         }
         Row {
             Icon(
@@ -133,7 +141,10 @@ fun HumidityWindPressureRow(weather: Weather) {
                 contentDescription = "pressure icon",
                 modifier = Modifier.size(20.dp)
             )
-            Text(text = "${weather.list[0].pressure} psi", style = MaterialTheme.typography.labelMedium)
+            Text(
+                text = "${weather.list[0].pressure} psi",
+                style = MaterialTheme.typography.labelMedium
+            )
         }
         Row {
             Icon(
@@ -141,7 +152,44 @@ fun HumidityWindPressureRow(weather: Weather) {
                 contentDescription = "wind icon",
                 modifier = Modifier.size(20.dp)
             )
-            Text(text = "${weather.list[0].speed} mph", style = MaterialTheme.typography.labelMedium)
+            Text(
+                text = "${weather.list[0].speed} mph",
+                style = MaterialTheme.typography.labelMedium
+            )
+        }
+    }
+}
+
+@Composable
+fun SunsetSunriseRow(weather: Weather) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(top = 15.dp, bottom = 6.dp),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Row {
+            Image(
+                painter = painterResource(id = R.drawable.sunrise),
+                contentDescription = "sunrise icon",
+                modifier = Modifier.size(30.dp)
+            )
+            Text(
+                text = formatDateTime(weather.list[0].sunrise),
+                style = MaterialTheme.typography.labelMedium
+            )
+        }
+        Row {
+            Text(
+                text = formatDateTime(weather.list[0].sunset),
+                style = MaterialTheme.typography.labelMedium
+            )
+            Image(
+                painter = painterResource(id = R.drawable.sunset),
+                contentDescription = "sunset icon",
+                modifier = Modifier.size(30.dp)
+            )
         }
     }
 }
