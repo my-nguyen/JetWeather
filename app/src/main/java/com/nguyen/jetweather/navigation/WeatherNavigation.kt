@@ -10,7 +10,10 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.nguyen.jetweather.screens.main.MainScreen
 import com.nguyen.jetweather.screens.main.MainViewModel
+import com.nguyen.jetweather.screens.about.AboutScreen
+import com.nguyen.jetweather.screens.favorites.FavoritesScreen
 import com.nguyen.jetweather.screens.search.SearchScreen
+import com.nguyen.jetweather.screens.settings.SettingsScreen
 import com.nguyen.jetweather.screens.splash.WeatherSplashScreen
 
 @Composable
@@ -34,6 +37,18 @@ fun WeatherNavigation() {
 
         composable(WeatherScreens.SearchScreen.name) {
             SearchScreen(navController = navController)
+        }
+
+        composable(WeatherScreens.AboutScreen.name) {
+            AboutScreen(navController = navController)
+        }
+
+        composable(WeatherScreens.SettingsScreen.name) {
+            SettingsScreen(navController = navController)
+        }
+
+        composable(WeatherScreens.FavoritesScreen.name) {
+            FavoritesScreen(navController = navController)
         }
     }
 }
