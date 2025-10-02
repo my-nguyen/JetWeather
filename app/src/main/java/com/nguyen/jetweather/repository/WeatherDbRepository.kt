@@ -14,7 +14,7 @@ class WeatherDbRepository @Inject constructor(private val weatherDao: WeatherDao
 
     suspend fun deleteAllFavorites() = weatherDao.deleteAllFavorites()
 
-    suspend fun deleteFavorite(city: String) = weatherDao.deleteFavorite(city)
+    suspend fun deleteFavorite(favorite: Favorite) = weatherDao.deleteFavorite(favorite)
 
     suspend fun getFavoriteById(city: String): Favorite = weatherDao.getFavoriteById(city)
 }

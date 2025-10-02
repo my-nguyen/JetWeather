@@ -1,6 +1,7 @@
 package com.nguyen.jetweather.data
 
 import androidx.room.Dao
+import androidx.room.Delete
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
@@ -25,6 +26,6 @@ interface WeatherDao {
     @Query("DELETE from favorite_tbl")
     suspend fun deleteAllFavorites()
 
-    @Query("DELETE from favorite_tbl WHERE city = :city")
-    suspend fun deleteFavorite(city: String)
+    @Delete
+    suspend fun deleteFavorite(favorite: Favorite)
 }
