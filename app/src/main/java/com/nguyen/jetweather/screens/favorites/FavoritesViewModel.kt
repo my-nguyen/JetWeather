@@ -31,7 +31,10 @@ class FavoritesViewModel @Inject constructor(private val repository: WeatherDbRe
         }
     }
 
-    fun insertFavorite(favorite: Favorite) = viewModelScope.launch { repository.insertFavorite(favorite) }
+    fun insertFavorite(favorite: Favorite) = viewModelScope.launch {
+        Log.d("TAGG", "insertFavorite: $favorite")
+        repository.insertFavorite(favorite)
+    }
 
     fun updateFavorite(favorite: Favorite) = viewModelScope.launch { repository.updateFavorite(favorite) }
 

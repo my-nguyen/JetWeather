@@ -31,7 +31,10 @@ class SettingsViewModel @Inject constructor(private val repository: WeatherDbRep
         }
     }
 
-    fun insertUnit(unit: Unite) = viewModelScope.launch { repository.insertUnit(unit) }
+    fun insertUnit(unit: Unite) = viewModelScope.launch {
+        Log.d("TAGG", "insertUnit: $unit")
+        repository.insertUnit(unit)
+    }
 
     fun updateUnit(unit: Unite) = viewModelScope.launch { repository.updateUnit(unit) }
 
