@@ -20,7 +20,10 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -33,6 +36,7 @@ import androidx.navigation.NavHostController
 import com.nguyen.jetweather.data.DataOrException
 import com.nguyen.jetweather.model.Weather
 import com.nguyen.jetweather.navigation.WeatherScreens
+import com.nguyen.jetweather.screens.settings.SettingsViewModel
 import com.nguyen.jetweather.utils.formatDate
 import com.nguyen.jetweather.utils.formatDecimals
 import com.nguyen.jetweather.widgets.HumidityWindPressureRow
@@ -44,22 +48,33 @@ import com.nguyen.jetweather.widgets.WeatherStateImage
 @Composable
 fun MainScreen(
     navController: NavHostController,
-    viewModel: MainViewModel = hiltViewModel(),
+    mainViewModel: MainViewModel = hiltViewModel(),
+    settingsViewModel: SettingsViewModel = hiltViewModel(),
     city: String?
 ) {
-    val data = produceState(initialValue = DataOrException(loading = true)) {
-        value = viewModel.getWeather(city = city.toString())
-    }.value
+    val currentCity = if (city.isNullOrBlank()) "Seattle" else city
+    val unitFromDb = settingsViewModel.units.collectAsState().value
+    val units = remember { mutableStateOf("imperial") }
+    val isImperial = remember { mutableStateOf(false) }
 
-    if (data.loading == true) {
-        CircularProgressIndicator()
-    } else if (data.data != null) {
-        MainScaffold(data.data!!, navController)
+    if (unitFromDb.isNotEmpty()) {
+        units.value = unitFromDb[0].unit.split(" ")[0].lowercase()
+        isImperial.value = units.value == "imperial"
+
+        val data = produceState(initialValue = DataOrException(loading = true)) {
+            value = mainViewModel.getWeather(city = currentCity, units = units.value)
+        }.value
+
+        if (data.loading == true) {
+            CircularProgressIndicator()
+        } else if (data.data != null) {
+            MainScaffold(data.data!!, navController, isImperial.value)
+        }
     }
 }
 
 @Composable
-fun MainScaffold(weather: Weather, navController: NavController) {
+fun MainScaffold(weather: Weather, navController: NavController, isImperial: Boolean) {
     Scaffold(topBar = {
         WeatherAppBar(
             title = "${weather.city.name}, ${weather.city.country}",
@@ -70,12 +85,12 @@ fun MainScaffold(weather: Weather, navController: NavController) {
             Log.d("TAGG", "MainScaffold: button clicked")
         }
     }) { padding ->
-        MainContent(modifier = Modifier.padding(padding), weather)
+        MainContent(modifier = Modifier.padding(padding), weather, isImperial)
     }
 }
 
 @Composable
-fun MainContent(modifier: Modifier, weather: Weather) {
+fun MainContent(modifier: Modifier, weather: Weather, isImperial: Boolean) {
     val imageUrl = "https://openweathermap.org/img/wn/${weather.list[0].weather[0].icon}.png"
 
     Column(
@@ -110,7 +125,7 @@ fun MainContent(modifier: Modifier, weather: Weather) {
                 Text(weather.list[0].weather[0].main, fontStyle = FontStyle.Italic)
             }
         }
-        HumidityWindPressureRow(weather)
+        HumidityWindPressureRow(weather, isImperial)
         HorizontalDivider(Modifier, DividerDefaults.Thickness, DividerDefaults.color)
         SunsetSunriseRow(weather)
         HorizontalDivider(Modifier, DividerDefaults.Thickness, DividerDefaults.color)

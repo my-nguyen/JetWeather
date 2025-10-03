@@ -46,7 +46,9 @@ fun SettingsScreen(navController: NavController, viewModel: SettingsViewModel = 
                 icon = Icons.AutoMirrored.Filled.ArrowBack,
                 isMainScreen = false,
                 navController = navController
-            )
+            ) {
+                navController.popBackStack()
+            }
         }
     ) { padding ->
         Surface(

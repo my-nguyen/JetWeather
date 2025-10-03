@@ -31,7 +31,7 @@ fun WeatherNavigation() {
         ) { navBack ->
             navBack.arguments?.getString("city").let { city ->
                 val viewModel = hiltViewModel<MainViewModel>()
-                MainScreen(navController = navController, viewModel = viewModel, city = city)
+                MainScreen(navController = navController, mainViewModel = viewModel, city = city)
             }
         }
 

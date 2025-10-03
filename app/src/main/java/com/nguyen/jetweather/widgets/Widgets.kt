@@ -37,7 +37,7 @@ fun WeatherStateImage(imageUrl: String) {
 }
 
 @Composable
-fun HumidityWindPressureRow(weather: Weather) {
+fun HumidityWindPressureRow(weather: Weather, isImperial: Boolean) {
     Row(
         modifier = Modifier
             .padding(12.dp)
@@ -74,7 +74,7 @@ fun HumidityWindPressureRow(weather: Weather) {
                 modifier = Modifier.size(20.dp)
             )
             Text(
-                text = "${weather.list[0].speed} mph",
+                text = "${weather.list[0].speed} " + if (isImperial) "mph" else "m/s",
                 style = MaterialTheme.typography.labelMedium
             )
         }
