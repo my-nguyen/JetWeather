@@ -7,6 +7,7 @@ import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Update
 import com.nguyen.jetweather.model.Favorite
+import com.nguyen.jetweather.model.Unite
 import kotlinx.coroutines.flow.Flow
 
 @Dao
@@ -28,4 +29,19 @@ interface WeatherDao {
 
     @Delete
     suspend fun deleteFavorite(favorite: Favorite)
+
+    @Query("SELECT * from unit_tbl")
+    fun getAllUnits(): Flow<List<Unite>>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertUnit(unit: Unite)
+
+    @Update(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun updateUnit(unit: Unite)
+
+    @Query("DELETE from unit_tbl")
+    suspend fun deleteAllUnits()
+
+    @Delete
+    suspend fun deleteUnit(unit: Unite)
 }
