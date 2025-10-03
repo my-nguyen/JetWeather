@@ -1,5 +1,7 @@
 package com.nguyen.jetweather.widgets
 
+import android.content.Context
+import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -26,6 +28,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -36,6 +39,7 @@ import androidx.compose.ui.draw.scale
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
@@ -60,6 +64,8 @@ fun WeatherAppBar(
     onButtonClicked: () -> Unit = {}
 ) {
     val showDialog = remember { mutableStateOf(false) }
+    val context = LocalContext.current
+    val shouldShow = remember { mutableStateOf(false) }
 
     if (showDialog.value) {
         ShowSettingDropDownMenu(showDialog = showDialog, navController = navController)
@@ -102,19 +108,32 @@ fun WeatherAppBar(
                 )
             }
             if (isMainScreen) {
-                Icon(
-                    imageVector = Icons.Default.Favorite,
-                    contentDescription = "favorites icon",
-                    modifier = Modifier
-                        .scale(0.9f)
-                        .clickable {
-                            val splits = title.split(",")
-                            viewModel.insertFavorite(
-                                Favorite(city = splits[0], country = splits[1])
-                            )
-                        },
-                    tint = Color.Red.copy(alpha = 0.6f)
-                )
+                val isCityFavorite = viewModel.favorites.collectAsState().value.filter { item ->
+                    item.city == title.split(",")[0]
+                }
+
+                if (isCityFavorite.isEmpty()) {
+                    Icon(
+                        imageVector = Icons.Default.Favorite,
+                        contentDescription = "favorites icon",
+                        modifier = Modifier
+                            .scale(0.9f)
+                            .clickable {
+                                val splits = title.split(",")
+                                viewModel.insertFavorite(
+                                    Favorite(city = splits[0], country = splits[1]).run {
+                                        shouldShow.value = true
+                                        this
+                                    }
+                                )
+                            },
+                        tint = Color.Red.copy(alpha = 0.6f)
+                    )
+                } else {
+                    shouldShow.value = false
+                    Box {}
+                }
+                ShowToast(context, shouldShow)
             }
         },
         colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.surface),
@@ -174,5 +193,12 @@ fun ShowSettingDropDownMenu(showDialog: MutableState<Boolean>, navController: Na
                 )
             }
         }
+    }
+}
+
+@Composable
+fun ShowToast(context: Context, shouldShow: MutableState<Boolean>) {
+    if (shouldShow.value) {
+        Toast.makeText(context, "Added to favorites", Toast.LENGTH_SHORT).show()
     }
 }
