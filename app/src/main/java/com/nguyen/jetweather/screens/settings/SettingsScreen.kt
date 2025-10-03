@@ -16,6 +16,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -34,8 +35,9 @@ import com.nguyen.jetweather.widgets.WeatherAppBar
 fun SettingsScreen(navController: NavController, viewModel: SettingsViewModel = hiltViewModel()) {
     val toggleState = remember { mutableStateOf(false) }
     val measureUnits = listOf("Imperial (F)", "Metric (C)")
-    val choiceState = remember { mutableStateOf("") }
-    val defaultChoice = if (toggleState.value) 1 else 0
+    val choiceFromDb = viewModel.units.collectAsState().value
+    val defaultChoice = if (choiceFromDb.isEmpty()) measureUnits[0] else choiceFromDb[0].unit
+    val choiceState = remember { mutableStateOf(defaultChoice) }
 
     Scaffold(
         topBar = {
