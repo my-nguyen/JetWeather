@@ -8,6 +8,7 @@ import com.nguyen.jetweather.repository.WeatherDbRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -15,15 +16,16 @@ import javax.inject.Inject
 @HiltViewModel
 class SettingsViewModel @Inject constructor(private val repository: WeatherDbRepository) : ViewModel() {
     private val _units = MutableStateFlow<List<Unite>>(emptyList())
-    val units = _units
+    val units = _units.asStateFlow()
 
     init {
         viewModelScope.launch(Dispatchers.IO) {
             repository.getAllUnits().distinctUntilChanged().collect { list ->
                 if (list.isEmpty()) {
-                    Log.d("TAGG", ": Empty list")
+                    Log.d("TAGG", "Empty units")
                 } else {
                     _units.value = list
+                    Log.d("TAGG", "Units: ${units.value}")
                 }
             }
         }
