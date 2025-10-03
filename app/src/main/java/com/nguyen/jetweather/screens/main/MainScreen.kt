@@ -47,7 +47,6 @@ fun MainScreen(
     viewModel: MainViewModel = hiltViewModel(),
     city: String?
 ) {
-    Log.d("TAGG", "MainScreen: $city")
     val data = produceState(initialValue = DataOrException(loading = true)) {
         value = viewModel.getWeather(city = city.toString())
     }.value
